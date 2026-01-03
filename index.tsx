@@ -6,11 +6,9 @@
 
 import { definePluginSettings } from "@api/Settings";
 import { Devs } from "@utils/constants";
+import { sendMessage } from "@utils/discord";
 import definePlugin, { OptionType } from "@utils/types";
-import { findByPropsLazy } from "@webpack";
-import { FluxDispatcher, UserStore } from "@webpack/common";
-
-const MessageActions = findByPropsLazy("sendMessage", "receiveMessage");
+import { UserStore } from "@webpack/common";
 
 // Son yanıt verilen kullanıcıları takip et (spam önleme)
 const repliedUsers = new Map<string, number>();
@@ -81,12 +79,7 @@ export default definePlugin({
 
             // Yanıt gönder
             try {
-                await MessageActions.sendMessage(message.channel_id, {
-                    content: settings.store.afkMessage,
-                    invalidEmojis: [],
-                    tts: false,
-                    validNonShortcutEmojis: []
-                });
+                sendMessage(message.channel_id, { content: settings.store.afkMessage });
 
                 // Cooldown kaydet
                 repliedUsers.set(message.author.id, Date.now());
