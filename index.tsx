@@ -82,7 +82,10 @@ export default definePlugin({
             // Yanıt gönder
             try {
                 await MessageActions.sendMessage(message.channel_id, {
-                    content: settings.store.afkMessage
+                    content: settings.store.afkMessage,
+                    invalidEmojis: [],
+                    tts: false,
+                    validNonShortcutEmojis: []
                 });
 
                 // Cooldown kaydet
